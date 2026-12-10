@@ -33,7 +33,8 @@ export const metadata: Metadata = {
 
 export default async function DestinationsPage() {
   const routes = await listActiveRoutes();
-  const countries = buildCountries(routes);
+  const countries = buildCountries(routes, "silk-road");
+  const asia = buildCountries(routes, "southeast-asia");
   const regionRoutes = countries.flatMap((g) => g.routes).sort(byPrice);
   const origins = new Set(regionRoutes.map((r) => r.origin_city));
   const markets = buildMarkets(regionRoutes);
@@ -120,8 +121,26 @@ export default async function DestinationsPage() {
         </div>
       </section>
 
-      {deals.length > 0 && (
+      {asia.length > 0 && (
         <section className="section band-surface">
+          <div className="container">
+            <SectionHeader
+              title="Southeast Asia"
+              description={`Cheap flights to ${listNames(asia.flatMap((g) => g.cities.map((c) => c.name)))} from ${listNames([...new Set(asia.flatMap((g) => g.routes.map((r) => r.origin_city)))])}.`}
+            />
+            <ul className={styles.countries}>
+              {asia.map((group) => (
+                <li key={group.info.code}>
+                  <CountryCard group={group} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {deals.length > 0 && (
+        <section className={`section ${asia.length > 0 ? "" : "band-surface"}`}>
           <div className="container">
             <SectionHeader
               title="Cheapest flights in the region"
@@ -168,7 +187,7 @@ export default async function DestinationsPage() {
           <nav className={styles.explore} aria-label="Country pages">
             <h2>Flights by country</h2>
             <ul>
-              {countries.map((g) => (
+              {[...countries, ...asia].map((g) => (
                 <li key={g.info.code}>
                   <Link href={countryHref(g)}>Flights to {g.info.name}</Link>
                 </li>

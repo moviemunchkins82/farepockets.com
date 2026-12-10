@@ -1329,5 +1329,49 @@
     "destination_country": "AM",
     "currency": "USD",
     "target_keyword": "flights from los angeles to yerevan"
+  },
+  {
+    "slug": "london-to-bali",
+    "origin_iata": "LON",
+    "destination_iata": "DPS",
+    "origin_city": "London",
+    "destination_city": "Bali",
+    "origin_country": "GB",
+    "destination_country": "ID",
+    "currency": "GBP",
+    "target_keyword": "flights from london to bali"
+  },
+  {
+    "slug": "london-to-bangkok",
+    "origin_iata": "LON",
+    "destination_iata": "BKK",
+    "origin_city": "London",
+    "destination_city": "Bangkok",
+    "origin_country": "GB",
+    "destination_country": "TH",
+    "currency": "GBP",
+    "target_keyword": "flights from london to bangkok"
+  },
+  {
+    "slug": "london-to-phuket",
+    "origin_iata": "LON",
+    "destination_iata": "HKT",
+    "origin_city": "London",
+    "destination_city": "Phuket",
+    "origin_country": "GB",
+    "destination_country": "TH",
+    "currency": "GBP",
+    "target_keyword": "flights from london to phuket"
+  },
+  {
+    "slug": "new-york-to-bangkok",
+    "origin_iata": "NYC",
+    "destination_iata": "BKK",
+    "origin_city": "New York",
+    "destination_city": "Bangkok",
+    "origin_country": "US",
+    "destination_country": "TH",
+    "currency": "USD",
+    "target_keyword": "flights from new york to bangkok"
   }
 ]

@@ -2,26 +2,37 @@ import { buildHubs, citySlug, type CityHub } from "@/lib/cities";
 import { byPrice } from "@/lib/prices";
 import type { RouteRow } from "@/lib/routes/types";
 
-// Our focus region: Turkey, the Caucasus and Central Asia, with Istanbul as the
+// Our focus region is Turkey, the Caucasus and Central Asia, with Istanbul as the
 // hub between them. Russia is deliberately excluded (sanctions; the UK government
-// advises against all travel there).
+// advises against all travel there). Southeast Asia is a smaller second region,
+// limited to the routes with deep enough fare data.
+export type RegionId = "silk-road" | "southeast-asia";
+
 export interface CountryInfo {
   code: string; // ISO 3166-1 alpha-2, as in routes.destination_country
   name: string;
   slug: string;
   // City whose photo represents the country.
   photoCity: string;
+  region: RegionId;
 }
 
 export const SILK_ROAD: CountryInfo[] = [
-  { code: "TR", name: "Turkey", slug: "turkey", photoCity: "Istanbul" },
-  { code: "GE", name: "Georgia", slug: "georgia", photoCity: "Tbilisi" },
-  { code: "AZ", name: "Azerbaijan", slug: "azerbaijan", photoCity: "Baku" },
-  { code: "AM", name: "Armenia", slug: "armenia", photoCity: "Yerevan" },
-  { code: "UZ", name: "Uzbekistan", slug: "uzbekistan", photoCity: "Samarkand" },
-  { code: "KZ", name: "Kazakhstan", slug: "kazakhstan", photoCity: "Almaty" },
-  { code: "KG", name: "Kyrgyzstan", slug: "kyrgyzstan", photoCity: "Osh" },
+  { code: "TR", name: "Turkey", slug: "turkey", photoCity: "Istanbul", region: "silk-road" },
+  { code: "GE", name: "Georgia", slug: "georgia", photoCity: "Tbilisi", region: "silk-road" },
+  { code: "AZ", name: "Azerbaijan", slug: "azerbaijan", photoCity: "Baku", region: "silk-road" },
+  { code: "AM", name: "Armenia", slug: "armenia", photoCity: "Yerevan", region: "silk-road" },
+  { code: "UZ", name: "Uzbekistan", slug: "uzbekistan", photoCity: "Samarkand", region: "silk-road" },
+  { code: "KZ", name: "Kazakhstan", slug: "kazakhstan", photoCity: "Almaty", region: "silk-road" },
+  { code: "KG", name: "Kyrgyzstan", slug: "kyrgyzstan", photoCity: "Osh", region: "silk-road" },
 ];
+
+export const SOUTHEAST_ASIA: CountryInfo[] = [
+  { code: "TH", name: "Thailand", slug: "thailand", photoCity: "Bangkok", region: "southeast-asia" },
+  { code: "ID", name: "Indonesia", slug: "indonesia", photoCity: "Bali", region: "southeast-asia" },
+];
+
+const COUNTRIES: CountryInfo[] = [...SILK_ROAD, ...SOUTHEAST_ASIA];
 
 // A country gets its own page once we track enough routes to it to say
 // something useful (cheapest city, cheapest departure airport); otherwise it
@@ -90,8 +101,9 @@ export function countryPath(info: CountryInfo): string {
   return `/destinations/${info.slug}`;
 }
 
-export function buildCountries(routes: RouteRow[]): CountryGroup[] {
-  return SILK_ROAD.map((info) => {
+// Countries we have routes to, in one region or (by default) all of them.
+export function buildCountries(routes: RouteRow[], region?: RegionId): CountryGroup[] {
+  return COUNTRIES.filter((info) => !region || info.region === region).map((info) => {
     const inCountry = routes.filter((r) => r.destination_country.trim() === info.code).sort(byPrice);
     return {
       info,

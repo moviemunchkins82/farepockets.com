@@ -120,3 +120,7 @@ new-york-to-istanbul,NYC,IST,New York,Istanbul,US,TR,USD,flights from new york t
 new-york-to-tashkent,NYC,TAS,New York,Tashkent,US,UZ,USD,flights from new york to tashkent
 new-york-to-almaty,NYC,ALA,New York,Almaty,US,KZ,USD,flights from new york to almaty
 los-angeles-to-yerevan,LAX,EVN,Los Angeles,Yerevan,US,AM,USD,flights from los angeles to yerevan
+london-to-bali,LON,DPS,London,Bali,GB,ID,GBP,flights from london to bali
+london-to-bangkok,LON,BKK,London,Bangkok,GB,TH,GBP,flights from london to bangkok
+london-to-phuket,LON,HKT,London,Phuket,GB,TH,GBP,flights from london to phuket
+new-york-to-bangkok,NYC,BKK,New York,Bangkok,US,TH,USD,flights from new york to bangkok

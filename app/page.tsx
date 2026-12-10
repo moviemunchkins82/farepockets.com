@@ -95,7 +95,7 @@ export default async function Home() {
   const deals = pickByDestination(priced, 3, used);
   const popular = pickByDestination(priced, 8, used);
   const destinations = buildHubs(routes, "to").slice(0, 12);
-  const countries = buildCountries(routes);
+  const countries = buildCountries(routes, "silk-road");
   const pills = buildHubs(routes, "from")
     .map((hub) => hub.cheapest)
     .filter((r): r is RouteRow => r !== null)

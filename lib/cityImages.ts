@@ -57,6 +57,9 @@ import mumbai from "@/assets/cities/mumbai.jpg";
 import singapore from "@/assets/cities/singapore.jpg";
 import toronto from "@/assets/cities/toronto.jpg";
 import hongKong from "@/assets/cities/hong-kong.jpg";
+import bangkok from "@/assets/cities/bangkok.jpg";
+import phuket from "@/assets/cities/phuket.jpg";
+import bali from "@/assets/cities/bali.jpg";
 
 export interface CityImage {
   src: StaticImageData;
@@ -416,6 +419,25 @@ const CITY_IMAGES: Record<string, CityImage> = {
     alt: "A stone gateway in the rebuilt walls of Shymkent's old citadel",
     photographer: "Etienne Dayer",
     sourceUrl: "https://unsplash.com/photos/HbcaMREAU6g",
+  },
+  Bangkok: {
+    src: bangkok,
+    alt: "Wat Arun lit up beside the Chao Phraya River in Bangkok at sunset",
+    photographer: "Haley Hong",
+    sourceUrl: "https://unsplash.com/photos/MKVGJ4d3E6c",
+  },
+  Phuket: {
+    src: phuket,
+    alt: "Aerial view of Kata Noi and Kata beaches on Phuket's west coast",
+    photographer: "Miltiadis Fragkidis",
+    sourceUrl: "https://unsplash.com/photos/tZXJMA_V4JM",
+  },
+  // Flights land at Denpasar (DPS), Bali's only airport.
+  Bali: {
+    src: bali,
+    alt: "Pura Ulun Danu Bratan temple on Lake Bratan, Bali, in the morning mist",
+    photographer: "Katarzyna Zygnerska",
+    sourceUrl: "https://unsplash.com/photos/Y0UUhY1V7Po",
   },
 };
 

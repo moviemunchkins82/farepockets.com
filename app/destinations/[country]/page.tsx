@@ -132,7 +132,10 @@ export default async function CountryPage({ params }: PageProps<"/destinations/[
   const title = `Cheap flights to ${info.name}`;
   const cityNames = group.cities.map((c) => c.name);
   const origins = new Set(group.routes.map((r) => r.origin_city));
-  const others = buildCountries(routes).filter((g) => g.info.code !== info.code);
+  // Neighbours in the same region first, then the rest.
+  const others = buildCountries(routes)
+    .filter((g) => g.info.code !== info.code)
+    .sort((a, b) => Number(b.info.region === info.region) - Number(a.info.region === info.region));
   const guides = listGuides().filter((g) => g.countries.includes(info.code));
   const currency = group.routes[0]?.currency.trim();
   const widgetSubId = buildSubId(`country_${info.slug}`);

@@ -25753,5 +25753,1146 @@
       "nonstop": null
     },
     "last_refreshed_at": "2026-12-09T19:01:02.333Z"
+  },
+  "london-to-bali": {
+    "cheapest_price": 287,
+    "cheapest_currency": "GBP",
+    "cheapest_price_usd": 371,
+    "cheapest_depart_date": "2027-01-28",
+    "price_calendar": {
+      "updatedAt": "2026-12-10T18:04:08.058Z",
+      "months": [
+        {
+          "month": "2026-12",
+          "days": [
+            {
+              "date": "2026-12-11",
+              "price": 554
+            },
+            {
+              "date": "2026-12-12",
+              "price": 530
+            },
+            {
+              "date": "2026-12-13",
+              "price": 595
+            },
+            {
+              "date": "2026-12-14",
+              "price": 470
+            },
+            {
+              "date": "2026-12-15",
+              "price": 488
+            },
+            {
+              "date": "2026-12-16",
+              "price": 551
+            },
+            {
+              "date": "2026-12-17",
+              "price": 629
+            },
+            {
+              "date": "2026-12-18",
+              "price": 686
+            },
+            {
+              "date": "2026-12-19",
+              "price": 697
+            },
+            {
+              "date": "2026-12-22",
+              "price": 684
+            },
+            {
+              "date": "2026-12-23",
+              "price": 636
+            },
+            {
+              "date": "2026-12-24",
+              "price": 640
+            },
+            {
+              "date": "2026-12-25",
+              "price": 683
+            },
+            {
+              "date": "2026-12-26",
+              "price": 594
+            },
+            {
+              "date": "2026-12-27",
+              "price": 694
+            },
+            {
+              "date": "2026-12-28",
+              "price": 484
+            },
+            {
+              "date": "2026-12-29",
+              "price": 516
+            },
+            {
+              "date": "2026-12-30",
+              "price": 493
+            },
+            {
+              "date": "2026-12-31",
+              "price": 380
+            }
+          ]
+        },
+        {
+          "month": "2027-01",
+          "days": [
+            {
+              "date": "2027-01-01",
+              "price": 461
+            },
+            {
+              "date": "2027-01-02",
+              "price": 437
+            },
+            {
+              "date": "2027-01-03",
+              "price": 422
+            },
+            {
+              "date": "2027-01-04",
+              "price": 414
+            },
+            {
+              "date": "2027-01-05",
+              "price": 399
+            },
+            {
+              "date": "2027-01-06",
+              "price": 363
+            },
+            {
+              "date": "2027-01-08",
+              "price": 411
+            },
+            {
+              "date": "2027-01-11",
+              "price": 324
+            },
+            {
+              "date": "2027-01-12",
+              "price": 369
+            },
+            {
+              "date": "2027-01-13",
+              "price": 360
+            },
+            {
+              "date": "2027-01-14",
+              "price": 368
+            },
+            {
+              "date": "2027-01-15",
+              "price": 330
+            },
+            {
+              "date": "2027-01-17",
+              "price": 369
+            },
+            {
+              "date": "2027-01-18",
+              "price": 352
+            },
+            {
+              "date": "2027-01-22",
+              "price": 380
+            },
+            {
+              "date": "2027-01-23",
+              "price": 328
+            },
+            {
+              "date": "2027-01-28",
+              "price": 287
+            },
+            {
+              "date": "2027-01-31",
+              "price": 294
+            }
+          ]
+        },
+        {
+          "month": "2027-02",
+          "days": [
+            {
+              "date": "2027-02-01",
+              "price": 323
+            },
+            {
+              "date": "2027-02-03",
+              "price": 303
+            },
+            {
+              "date": "2027-02-11",
+              "price": 306
+            },
+            {
+              "date": "2027-02-17",
+              "price": 313
+            },
+            {
+              "date": "2027-02-18",
+              "price": 293
+            },
+            {
+              "date": "2027-02-21",
+              "price": 294
+            },
+            {
+              "date": "2027-02-25",
+              "price": 297
+            },
+            {
+              "date": "2027-02-28",
+              "price": 287
+            }
+          ]
+        }
+      ]
+    },
+    "route_facts": {
+      "updatedAt": "2026-12-10T18:04:08.797Z",
+      "sampleSize": 30,
+      "stops": [
+        {
+          "stops": 1,
+          "count": 1
+        },
+        {
+          "stops": 2,
+          "count": 18
+        },
+        {
+          "stops": 3,
+          "count": 11
+        }
+      ],
+      "airlines": [
+        "Ryanair",
+        "easyJet",
+        "Wizz Air UK",
+        "Turkmenistan Airlines",
+        "Vueling"
+      ],
+      "originAirports": [
+        {
+          "code": "STN",
+          "name": "Stansted Airport",
+          "count": 12
+        },
+        {
+          "code": "LTN",
+          "name": "London Luton Airport",
+          "count": 9
+        },
+        {
+          "code": "LGW",
+          "name": "London Gatwick Airport",
+          "count": 9
+        }
+      ],
+      "destinationAirports": [
+        {
+          "code": "DPS",
+          "name": "Ngurah Rai International Airport",
+          "count": 30
+        }
+      ],
+      "nonstop": null
+    },
+    "last_refreshed_at": "2026-12-10T18:04:05.544Z"
+  },
+  "london-to-bangkok": {
+    "cheapest_price": 252,
+    "cheapest_currency": "GBP",
+    "cheapest_price_usd": 328,
+    "cheapest_depart_date": "2027-02-07",
+    "price_calendar": {
+      "updatedAt": "2026-12-10T18:04:12.096Z",
+      "months": [
+        {
+          "month": "2026-12",
+          "days": [
+            {
+              "date": "2026-12-11",
+              "price": 362
+            },
+            {
+              "date": "2026-12-12",
+              "price": 352
+            },
+            {
+              "date": "2026-12-13",
+              "price": 357
+            },
+            {
+              "date": "2026-12-14",
+              "price": 436
+            },
+            {
+              "date": "2026-12-15",
+              "price": 493
+            },
+            {
+              "date": "2026-12-16",
+              "price": 496
+            },
+            {
+              "date": "2026-12-17",
+              "price": 573
+            },
+            {
+              "date": "2026-12-18",
+              "price": 549
+            },
+            {
+              "date": "2026-12-19",
+              "price": 628
+            },
+            {
+              "date": "2026-12-20",
+              "price": 622
+            },
+            {
+              "date": "2026-12-21",
+              "price": 553
+            },
+            {
+              "date": "2026-12-22",
+              "price": 592
+            },
+            {
+              "date": "2026-12-23",
+              "price": 488
+            },
+            {
+              "date": "2026-12-24",
+              "price": 554
+            },
+            {
+              "date": "2026-12-25",
+              "price": 527
+            },
+            {
+              "date": "2026-12-26",
+              "price": 471
+            },
+            {
+              "date": "2026-12-27",
+              "price": 548
+            },
+            {
+              "date": "2026-12-28",
+              "price": 469
+            },
+            {
+              "date": "2026-12-29",
+              "price": 403
+            },
+            {
+              "date": "2026-12-30",
+              "price": 425
+            },
+            {
+              "date": "2026-12-31",
+              "price": 353
+            }
+          ]
+        },
+        {
+          "month": "2027-01",
+          "days": [
+            {
+              "date": "2027-01-01",
+              "price": 373
+            },
+            {
+              "date": "2027-01-02",
+              "price": 378
+            },
+            {
+              "date": "2027-01-03",
+              "price": 379
+            },
+            {
+              "date": "2027-01-04",
+              "price": 344
+            },
+            {
+              "date": "2027-01-05",
+              "price": 359
+            },
+            {
+              "date": "2027-01-06",
+              "price": 330
+            },
+            {
+              "date": "2027-01-07",
+              "price": 296
+            },
+            {
+              "date": "2027-01-08",
+              "price": 331
+            },
+            {
+              "date": "2027-01-10",
+              "price": 329
+            },
+            {
+              "date": "2027-01-11",
+              "price": 310
+            },
+            {
+              "date": "2027-01-16",
+              "price": 304
+            },
+            {
+              "date": "2027-01-17",
+              "price": 304
+            },
+            {
+              "date": "2027-01-18",
+              "price": 281
+            },
+            {
+              "date": "2027-01-20",
+              "price": 272
+            },
+            {
+              "date": "2027-01-22",
+              "price": 266
+            },
+            {
+              "date": "2027-01-23",
+              "price": 282
+            },
+            {
+              "date": "2027-01-24",
+              "price": 292
+            },
+            {
+              "date": "2027-01-25",
+              "price": 286
+            },
+            {
+              "date": "2027-01-27",
+              "price": 276
+            },
+            {
+              "date": "2027-01-30",
+              "price": 290
+            }
+          ]
+        },
+        {
+          "month": "2027-02",
+          "days": [
+            {
+              "date": "2027-02-02",
+              "price": 307
+            },
+            {
+              "date": "2027-02-03",
+              "price": 271
+            },
+            {
+              "date": "2027-02-04",
+              "price": 260
+            },
+            {
+              "date": "2027-02-05",
+              "price": 290
+            },
+            {
+              "date": "2027-02-06",
+              "price": 270
+            },
+            {
+              "date": "2027-02-07",
+              "price": 252
+            },
+            {
+              "date": "2027-02-08",
+              "price": 255
+            },
+            {
+              "date": "2027-02-09",
+              "price": 284
+            },
+            {
+              "date": "2027-02-10",
+              "price": 290
+            },
+            {
+              "date": "2027-02-11",
+              "price": 268
+            },
+            {
+              "date": "2027-02-17",
+              "price": 282
+            },
+            {
+              "date": "2027-02-18",
+              "price": 280
+            },
+            {
+              "date": "2027-02-19",
+              "price": 275
+            },
+            {
+              "date": "2027-02-20",
+              "price": 267
+            },
+            {
+              "date": "2027-02-21",
+              "price": 295
+            },
+            {
+              "date": "2027-02-22",
+              "price": 273
+            },
+            {
+              "date": "2027-02-24",
+              "price": 260
+            },
+            {
+              "date": "2027-02-28",
+              "price": 293
+            }
+          ]
+        }
+      ]
+    },
+    "route_facts": {
+      "updatedAt": "2026-12-10T18:04:12.925Z",
+      "sampleSize": 15,
+      "stops": [
+        {
+          "stops": 2,
+          "count": 12
+        },
+        {
+          "stops": 3,
+          "count": 3
+        }
+      ],
+      "airlines": [
+        "Ryanair",
+        "Malta Air",
+        "easyJet",
+        "ALPAVIA",
+        "Wizz Air Malta"
+      ],
+      "originAirports": [
+        {
+          "code": "STN",
+          "name": "Stansted Airport",
+          "count": 12
+        },
+        {
+          "code": "LTN",
+          "name": "London Luton Airport",
+          "count": 2
+        },
+        {
+          "code": "LGW",
+          "name": "London Gatwick Airport",
+          "count": 1
+        }
+      ],
+      "destinationAirports": [
+        {
+          "code": "BKK",
+          "name": "Suvarnabhumi Airport",
+          "count": 13
+        },
+        {
+          "code": "DMK",
+          "name": "Don Mueang International Airport",
+          "count": 2
+        }
+      ],
+      "nonstop": {
+        "price": 439,
+        "count": 15,
+        "airline": "THAI Airways",
+        "origin": {
+          "code": "LHR",
+          "name": "London Heathrow Airport"
+        },
+        "destination": {
+          "code": "BKK",
+          "name": "Suvarnabhumi Airport"
+        },
+        "durationMinutes": 685
+      }
+    },
+    "last_refreshed_at": "2026-12-10T18:04:10.141Z"
+  },
+  "london-to-phuket": {
+    "cheapest_price": 253,
+    "cheapest_currency": "GBP",
+    "cheapest_price_usd": 330,
+    "cheapest_depart_date": "2027-01-24",
+    "price_calendar": {
+      "updatedAt": "2026-12-10T18:04:16.111Z",
+      "months": [
+        {
+          "month": "2026-12",
+          "days": [
+            {
+              "date": "2026-12-10",
+              "price": 408
+            },
+            {
+              "date": "2026-12-11",
+              "price": 533
+            },
+            {
+              "date": "2026-12-12",
+              "price": 456
+            },
+            {
+              "date": "2026-12-13",
+              "price": 456
+            },
+            {
+              "date": "2026-12-14",
+              "price": 439
+            },
+            {
+              "date": "2026-12-16",
+              "price": 547
+            },
+            {
+              "date": "2026-12-17",
+              "price": 601
+            },
+            {
+              "date": "2026-12-18",
+              "price": 566
+            },
+            {
+              "date": "2026-12-19",
+              "price": 625
+            },
+            {
+              "date": "2026-12-20",
+              "price": 624
+            },
+            {
+              "date": "2026-12-21",
+              "price": 600
+            },
+            {
+              "date": "2026-12-22",
+              "price": 571
+            },
+            {
+              "date": "2026-12-23",
+              "price": 609
+            },
+            {
+              "date": "2026-12-24",
+              "price": 586
+            },
+            {
+              "date": "2026-12-25",
+              "price": 592
+            },
+            {
+              "date": "2026-12-26",
+              "price": 566
+            },
+            {
+              "date": "2026-12-27",
+              "price": 470
+            },
+            {
+              "date": "2026-12-28",
+              "price": 469
+            },
+            {
+              "date": "2026-12-29",
+              "price": 466
+            },
+            {
+              "date": "2026-12-30",
+              "price": 447
+            },
+            {
+              "date": "2026-12-31",
+              "price": 352
+            }
+          ]
+        },
+        {
+          "month": "2027-01",
+          "days": [
+            {
+              "date": "2027-01-01",
+              "price": 335
+            },
+            {
+              "date": "2027-01-02",
+              "price": 409
+            },
+            {
+              "date": "2027-01-03",
+              "price": 392
+            },
+            {
+              "date": "2027-01-04",
+              "price": 303
+            },
+            {
+              "date": "2027-01-05",
+              "price": 384
+            },
+            {
+              "date": "2027-01-06",
+              "price": 363
+            },
+            {
+              "date": "2027-01-07",
+              "price": 371
+            },
+            {
+              "date": "2027-01-08",
+              "price": 362
+            },
+            {
+              "date": "2027-01-09",
+              "price": 349
+            },
+            {
+              "date": "2027-01-10",
+              "price": 305
+            },
+            {
+              "date": "2027-01-11",
+              "price": 350
+            },
+            {
+              "date": "2027-01-13",
+              "price": 290
+            },
+            {
+              "date": "2027-01-14",
+              "price": 329
+            },
+            {
+              "date": "2027-01-15",
+              "price": 324
+            },
+            {
+              "date": "2027-01-16",
+              "price": 334
+            },
+            {
+              "date": "2027-01-17",
+              "price": 342
+            },
+            {
+              "date": "2027-01-18",
+              "price": 326
+            },
+            {
+              "date": "2027-01-22",
+              "price": 305
+            },
+            {
+              "date": "2027-01-23",
+              "price": 290
+            },
+            {
+              "date": "2027-01-24",
+              "price": 253
+            },
+            {
+              "date": "2027-01-25",
+              "price": 323
+            },
+            {
+              "date": "2027-01-26",
+              "price": 306
+            },
+            {
+              "date": "2027-01-30",
+              "price": 301
+            },
+            {
+              "date": "2027-01-31",
+              "price": 332
+            }
+          ]
+        },
+        {
+          "month": "2027-02",
+          "days": [
+            {
+              "date": "2027-02-01",
+              "price": 296
+            },
+            {
+              "date": "2027-02-02",
+              "price": 346
+            },
+            {
+              "date": "2027-02-04",
+              "price": 304
+            },
+            {
+              "date": "2027-02-05",
+              "price": 300
+            },
+            {
+              "date": "2027-02-08",
+              "price": 274
+            },
+            {
+              "date": "2027-02-11",
+              "price": 318
+            },
+            {
+              "date": "2027-02-14",
+              "price": 304
+            },
+            {
+              "date": "2027-02-17",
+              "price": 282
+            },
+            {
+              "date": "2027-02-18",
+              "price": 310
+            },
+            {
+              "date": "2027-02-20",
+              "price": 288
+            },
+            {
+              "date": "2027-02-21",
+              "price": 319
+            },
+            {
+              "date": "2027-02-27",
+              "price": 310
+            }
+          ]
+        }
+      ]
+    },
+    "route_facts": {
+      "updatedAt": "2026-12-10T18:04:16.879Z",
+      "sampleSize": 19,
+      "stops": [
+        {
+          "stops": 2,
+          "count": 15
+        },
+        {
+          "stops": 3,
+          "count": 4
+        }
+      ],
+      "airlines": [
+        "Ryanair",
+        "Wizz Air UK",
+        "Ajet",
+        "Malta Air",
+        "Azerbaijan Airlines"
+      ],
+      "originAirports": [
+        {
+          "code": "STN",
+          "name": "Stansted Airport",
+          "count": 14
+        },
+        {
+          "code": "LTN",
+          "name": "London Luton Airport",
+          "count": 4
+        },
+        {
+          "code": "LGW",
+          "name": "London Gatwick Airport",
+          "count": 1
+        }
+      ],
+      "destinationAirports": [
+        {
+          "code": "HKT",
+          "name": "Phuket International Airport",
+          "count": 19
+        }
+      ],
+      "nonstop": {
+        "price": 464,
+        "count": 9,
+        "airline": "Virgin Atlantic",
+        "origin": {
+          "code": "LHR",
+          "name": "London Heathrow Airport"
+        },
+        "destination": {
+          "code": "HKT",
+          "name": "Phuket International Airport"
+        },
+        "durationMinutes": 735
+      }
+    },
+    "last_refreshed_at": "2026-12-10T18:04:14.215Z"
+  },
+  "new-york-to-bangkok": {
+    "cheapest_price": 300,
+    "cheapest_currency": "USD",
+    "cheapest_price_usd": 300,
+    "cheapest_depart_date": "2027-02-21",
+    "price_calendar": {
+      "updatedAt": "2026-12-10T18:04:20.071Z",
+      "months": [
+        {
+          "month": "2026-12",
+          "days": [
+            {
+              "date": "2026-12-14",
+              "price": 821
+            },
+            {
+              "date": "2026-12-15",
+              "price": 1020
+            },
+            {
+              "date": "2026-12-16",
+              "price": 1048
+            },
+            {
+              "date": "2026-12-18",
+              "price": 1565
+            },
+            {
+              "date": "2026-12-19",
+              "price": 1356
+            },
+            {
+              "date": "2026-12-22",
+              "price": 1225
+            },
+            {
+              "date": "2026-12-23",
+              "price": 900
+            },
+            {
+              "date": "2026-12-25",
+              "price": 907
+            },
+            {
+              "date": "2026-12-26",
+              "price": 820
+            },
+            {
+              "date": "2026-12-27",
+              "price": 775
+            },
+            {
+              "date": "2026-12-28",
+              "price": 670
+            },
+            {
+              "date": "2026-12-31",
+              "price": 488
+            }
+          ]
+        },
+        {
+          "month": "2027-01",
+          "days": [
+            {
+              "date": "2027-01-01",
+              "price": 674
+            },
+            {
+              "date": "2027-01-02",
+              "price": 685
+            },
+            {
+              "date": "2027-01-03",
+              "price": 619
+            },
+            {
+              "date": "2027-01-04",
+              "price": 638
+            },
+            {
+              "date": "2027-01-06",
+              "price": 412
+            },
+            {
+              "date": "2027-01-07",
+              "price": 483
+            },
+            {
+              "date": "2027-01-08",
+              "price": 469
+            },
+            {
+              "date": "2027-01-09",
+              "price": 567
+            },
+            {
+              "date": "2027-01-10",
+              "price": 404
+            },
+            {
+              "date": "2027-01-12",
+              "price": 479
+            },
+            {
+              "date": "2027-01-14",
+              "price": 432
+            },
+            {
+              "date": "2027-01-21",
+              "price": 392
+            },
+            {
+              "date": "2027-01-22",
+              "price": 410
+            },
+            {
+              "date": "2027-01-26",
+              "price": 339
+            },
+            {
+              "date": "2027-01-27",
+              "price": 372
+            }
+          ]
+        },
+        {
+          "month": "2027-02",
+          "days": [
+            {
+              "date": "2027-02-01",
+              "price": 385
+            },
+            {
+              "date": "2027-02-06",
+              "price": 300
+            },
+            {
+              "date": "2027-02-07",
+              "price": 393
+            },
+            {
+              "date": "2027-02-08",
+              "price": 383
+            },
+            {
+              "date": "2027-02-09",
+              "price": 371
+            },
+            {
+              "date": "2027-02-10",
+              "price": 384
+            },
+            {
+              "date": "2027-02-11",
+              "price": 386
+            },
+            {
+              "date": "2027-02-12",
+              "price": 400
+            },
+            {
+              "date": "2027-02-13",
+              "price": 400
+            },
+            {
+              "date": "2027-02-14",
+              "price": 408
+            },
+            {
+              "date": "2027-02-15",
+              "price": 385
+            },
+            {
+              "date": "2027-02-16",
+              "price": 385
+            },
+            {
+              "date": "2027-02-17",
+              "price": 407
+            },
+            {
+              "date": "2027-02-18",
+              "price": 385
+            },
+            {
+              "date": "2027-02-19",
+              "price": 401
+            },
+            {
+              "date": "2027-02-20",
+              "price": 401
+            },
+            {
+              "date": "2027-02-21",
+              "price": 300
+            }
+          ]
+        }
+      ]
+    },
+    "route_facts": {
+      "updatedAt": "2026-12-10T18:04:20.341Z",
+      "sampleSize": 30,
+      "stops": [
+        {
+          "stops": 1,
+          "count": 27
+        },
+        {
+          "stops": 2,
+          "count": 3
+        }
+      ],
+      "airlines": [
+        "Air India",
+        "Philippine Airlines",
+        "Air Premia",
+        "American Airlines"
+      ],
+      "originAirports": [
+        {
+          "code": "EWR",
+          "name": "Newark Liberty International Airport",
+          "count": 18
+        },
+        {
+          "code": "JFK",
+          "name": "John F. Kennedy International Airport",
+          "count": 12
+        }
+      ],
+      "destinationAirports": [
+        {
+          "code": "BKK",
+          "name": "Suvarnabhumi Airport",
+          "count": 30
+        }
+      ],
+      "nonstop": null
+    },
+    "last_refreshed_at": "2026-12-10T18:04:17.761Z"
   }
 }
