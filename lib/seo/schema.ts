@@ -1,3 +1,4 @@
+import { SOCIAL_PROFILES } from "@/lib/social";
 // We are never the seller of record (affiliate redirect model), so no
 // Offer / Product / FlightReservation schema is built anywhere in this app —
 // only BreadcrumbList, FAQPage and Article, which describe navigation/content, not a sale.
@@ -35,7 +36,7 @@ export function articleSchema(article: {
 }
 
 // The site as an entity, so search engines and AI answers tie the brand name,
-// domain and contact together. Add `sameAs` profile links once they exist.
+// domain, contact and social profiles together.
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export function organizationSchema(email: string) {
@@ -47,6 +48,7 @@ export function organizationSchema(email: string) {
     url: SITE_URL,
     logo: `${SITE_URL}/brand/farepockets-icon-512.png`,
     email,
+    sameAs: SOCIAL_PROFILES.map((p) => p.url),
     description:
       "Independent flight comparison site that tracks the cheapest one-way fares on routes from the UK and US, checked twice a day, and links to Aviasales to book.",
   };

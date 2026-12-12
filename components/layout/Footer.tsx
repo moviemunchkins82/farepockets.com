@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { AirplaneTakeoff } from "@phosphor-icons/react/ssr";
+import { AirplaneTakeoff, FacebookLogo, InstagramLogo } from "@phosphor-icons/react/ssr";
 import Logo from "@/components/layout/Logo";
 import { listActiveRoutes } from "@/lib/routes/data";
 import { buildHubs, hubPath } from "@/lib/cities";
+import { SOCIAL_PROFILES } from "@/lib/social";
 import styles from "./Footer.module.css";
 
 const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "FarePockets";
+const SOCIAL_ICONS = { Instagram: InstagramLogo, Facebook: FacebookLogo };
 
 export default async function Footer() {
   const routes = await listActiveRoutes();
@@ -37,6 +39,18 @@ export default async function Footer() {
               Compare flight prices and book with our travel partner, which pays us a commission at no extra cost to
               you.
             </p>
+            <ul className={styles.social} aria-label={`${SITE_NAME} on social media`}>
+              {SOCIAL_PROFILES.map((profile) => {
+                const Icon = SOCIAL_ICONS[profile.name];
+                return (
+                  <li key={profile.name}>
+                    <a href={profile.url} target="_blank" rel="noopener noreferrer me" aria-label={`${SITE_NAME} on ${profile.name}`}>
+                      <Icon size={20} weight="fill" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           {popular.length > 0 && (

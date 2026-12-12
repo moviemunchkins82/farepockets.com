@@ -5,6 +5,7 @@ import { listGuides } from "@/lib/content/guides";
 import { DEFAULT_AUTHOR } from "@/lib/content/authors";
 import PageHeader from "@/components/layout/PageHeader";
 import JsonLd from "@/components/seo/JsonLd";
+import { SOCIAL_PROFILES } from "@/lib/social";
 import type { RouteRow } from "@/lib/routes/types";
 import styles from "./page.module.css";
 
@@ -49,7 +50,7 @@ export default async function AboutPage() {
           name: `About ${SITE_NAME}`,
           url: `${SITE_URL}/about`,
           description: DESCRIPTION,
-          mainEntity: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, email: CONTACT_EMAIL },
+          mainEntity: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, email: CONTACT_EMAIL, sameAs: SOCIAL_PROFILES.map((p) => p.url) },
         }}
       />
       <PageHeader
@@ -123,6 +124,18 @@ export default async function AboutPage() {
             Spotted a wrong fare, or have a question about the site? Email us at{" "}
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. For a booking you&apos;ve already made, contact the
             airline or agency you booked with, as we can&apos;t see or change bookings.
+          </p>
+          <p>
+            You can also follow us on{" "}
+            {SOCIAL_PROFILES.map((profile, i) => (
+              <span key={profile.name}>
+                {i > 0 && (i === SOCIAL_PROFILES.length - 1 ? " and " : ", ")}
+                <a href={profile.url} target="_blank" rel="noopener noreferrer me">
+                  {profile.name}
+                </a>
+              </span>
+            ))}
+            .
           </p>
         </div>
       </div>

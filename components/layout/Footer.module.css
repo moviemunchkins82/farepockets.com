@@ -71,6 +71,30 @@
   font-size: 0.875rem;
 }
 
+.social {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer .social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transition: background 0.15s ease;
+}
+
+.footer .social a:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 .col h2,
 .cities h2 {
   color: #ffffff;
