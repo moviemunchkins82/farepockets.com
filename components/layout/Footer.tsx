@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AirplaneTakeoff, FacebookLogo, InstagramLogo } from "@phosphor-icons/react/ssr";
+import { AirplaneTakeoff, FacebookLogo, InstagramLogo, PinterestLogo, ThreadsLogo, YoutubeLogo } from "@phosphor-icons/react/ssr";
 import Logo from "@/components/layout/Logo";
 import { listActiveRoutes } from "@/lib/routes/data";
 import { buildHubs, hubPath } from "@/lib/cities";
@@ -7,7 +7,13 @@ import { SOCIAL_PROFILES } from "@/lib/social";
 import styles from "./Footer.module.css";
 
 const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "FarePockets";
-const SOCIAL_ICONS = { Instagram: InstagramLogo, Facebook: FacebookLogo };
+const SOCIAL_ICONS = {
+  Instagram: InstagramLogo,
+  Facebook: FacebookLogo,
+  Threads: ThreadsLogo,
+  YouTube: YoutubeLogo,
+  Pinterest: PinterestLogo,
+};
 
 export default async function Footer() {
   const routes = await listActiveRoutes();
