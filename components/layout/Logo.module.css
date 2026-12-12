@@ -1,32 +1,18 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  flex-shrink: 0;
 }
 
-.inverse,
-.inverse:hover {
-  color: #ffffff;
-}
-
-.mark {
-  display: grid;
-  place-items: center;
-  width: 32px;
+.image {
+  display: block;
+  width: auto;
   height: 32px;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-contrast);
 }
 
 /* Narrow phones: leaves room for the header's search button and menu. */
 @media (max-width: 399px) {
-  .logo {
-    gap: 8px;
-    font-size: 1rem;
+  .image {
+    height: 28px;
   }
 }

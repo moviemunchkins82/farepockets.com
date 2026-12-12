@@ -45,7 +45,7 @@ export function organizationSchema(email: string) {
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/apple-icon.png`,
+    logo: `${SITE_URL}/brand/farepockets-icon-512.png`,
     email,
     description:
       "Independent flight comparison site that tracks the cheapest one-way fares on routes from the UK and US, checked twice a day, and links to Aviasales to book.",
