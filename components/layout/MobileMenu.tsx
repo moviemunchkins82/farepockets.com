@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, CaretRight, GlobeHemisphereEast, List, MagnifyingGlass, Tag, X } from "@phosphor-icons/react";
+import { BookOpenText, CaretRight, GlobeHemisphereEast, List, MagnifyingGlass, Suitcase, Tag, X } from "@phosphor-icons/react";
 import styles from "./MobileMenu.module.css";
 
 export interface MenuDestination {
@@ -114,6 +114,18 @@ export default function MobileMenu({ destinations }: { destinations: MenuDestina
                 <span className={styles.linkText}>
                   <span className={styles.linkTitle}>Travel guides</span>
                   <span className={styles.linkDesc}>Tips to pay less for your flight</span>
+                </span>
+                <CaretRight size={16} className={styles.caret} aria-hidden="true" />
+              </Link>
+            </li>
+            <li>
+              <Link href="/airlines" className={styles.link} onClick={close}>
+                <span className={styles.icon} aria-hidden="true">
+                  <Suitcase size={20} />
+                </span>
+                <span className={styles.linkText}>
+                  <span className={styles.linkTitle}>Airline baggage guides</span>
+                  <span className={styles.linkDesc}>What Ryanair, easyJet, Pegasus and more include</span>
                 </span>
                 <CaretRight size={16} className={styles.caret} aria-hidden="true" />
               </Link>

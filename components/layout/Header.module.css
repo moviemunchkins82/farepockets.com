@@ -35,6 +35,93 @@
   background: var(--surface-2);
 }
 
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.caret {
+  transition: transform 0.15s ease;
+}
+
+.dropdown:hover .caret,
+.dropdown:focus-within .caret {
+  transform: rotate(180deg);
+}
+
+/* Hidden until the item is hovered or focused. The padding-top bridges the gap
+   below the link so the pointer can move into the menu without it closing. */
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 240px;
+  padding-top: 8px;
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.dropdown:hover .menu,
+.dropdown:focus-within .menu {
+  visibility: visible;
+  opacity: 1;
+}
+
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0 0;
+  z-index: -1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+}
+
+.menuTitle {
+  padding: 14px 16px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.menuList {
+  list-style: none;
+  padding: 0 8px;
+}
+
+.menuLink {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+  color: var(--text);
+}
+
+.menuLink:hover,
+.menuLink:focus-visible {
+  background: var(--surface-2);
+}
+
+.menuAll {
+  display: block;
+  margin: 6px 8px 10px;
+  padding: 10px 10px 4px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 /* ".nav .cta" so these beat the global .button rule regardless of CSS chunk order. */
 .nav .cta {
   margin-left: 8px;
@@ -46,7 +133,8 @@
 
 /* Phones: logo, search button and the menu (components/layout/MobileMenu). */
 @media (max-width: 639px) {
-  .link {
+  .link,
+  .dropdown {
     display: none;
   }
   .nav .cta {
