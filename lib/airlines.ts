@@ -29,6 +29,10 @@ export interface Airline {
   // How the airline appears in our fare data (subsidiaries that sell under the same rules included).
   fareNames: string[];
   fareNamesNote?: string;
+  // Sells connecting itineraries itself (e.g. via Istanbul). Airlines that don't
+  // only show up on multi-stop fares as one leg of a self-transfer, so for them
+  // we list only routes whose cheapest fares are mostly nonstop.
+  sellsConnections?: boolean;
   checkedOn: string;
   title: string;
   description: string;
@@ -213,6 +217,7 @@ export const AIRLINES: Airline[] = [
     slug: "pegasus",
     name: "Pegasus Airlines",
     fareNames: ["Pegasus Airlines"],
+    sellsConnections: true,
     checkedOn: "2026-12-15",
     title: "Pegasus Baggage Allowance: What the Cheapest Fare Includes",
     description:
@@ -304,6 +309,152 @@ export const AIRLINES: Airline[] = [
       { label: "Can I change the name on my ticket?", url: "https://faq.flyfrontier.com/help/can-i-change-the-name-on-my-ticket" },
     ],
   },
+  {
+    slug: "jet2",
+    name: "Jet2",
+    fareNames: ["Jet2.com"],
+    checkedOn: "2026-12-15",
+    title: "Jet2 Baggage Allowance: What the Cheapest Fare Includes",
+    description:
+      "What every Jet2.com flight includes: 10kg hand luggage and a small under-seat bag, 22kg hold bags, and how date and name changes work.",
+    summary:
+      "Every Jet2.com flight includes 10kg of hand luggage plus a small under-seat bag. Hold bags of 22kg are added separately. Here is what each allows, and how date and name changes work, as set out on Jet2's website.",
+    bags: [
+      {
+        label: "Included with every flight",
+        value: "10kg hand luggage, 56 x 45 x 25 cm",
+        detail:
+          "For every passenger except infants, with wheels and handles counted in the size. On busy flights Jet2 may need to put it in the hold: Guaranteed Cabin Luggage, added in Manage My Booking, keeps it with you.",
+      },
+      {
+        label: "Also included",
+        value: "1 small under-seat bag, 40 x 30 x 20 cm",
+        detail: "Such as a handbag, laptop bag or airport purchase. It must fit under the seat in front of you.",
+      },
+      {
+        label: "Hold bags",
+        value: "22kg each",
+        detail: "Added separately: up to three per person, per flight (not for infants).",
+      },
+    ],
+    bagNotes: [
+      "Infants get an extra 10kg allowance, and each child or infant can bring up to two items, such as a pushchair, car seat or travel cot, free of charge.",
+      "Power banks, e-cigarettes and spare lithium batteries must go in your hand luggage, not in a hold bag.",
+    ],
+    flightChanges: [
+      "Jet2's terms allow date and time changes up to 6 hours before the original departure (at least 2 hours before if made in person at the departure sales desk), subject to availability.",
+      "You pay an administration fee, listed in Jet2's FAQs, plus any increase in price. If the new booking costs less, nothing is refunded.",
+      "Changing the date may affect extras you have already bought, such as bags, seats and meals.",
+    ],
+    nameChanges: [
+      "One name change per booking costs a £35 administration fee per person, per one-way flight, in Manage My Booking or at an airport sales desk. Through Jet2's contact centre the fee is £45.",
+      "Further name changes cost the fee plus any rise in fare. If the fare has dropped, nothing is refunded, and discounts on the original fare no longer apply.",
+      "Genuine spelling mistakes are corrected free: up to three letters in Manage My Booking or by contacting Jet2, and four or more by phone or email. Free corrections don't cover a change of person.",
+    ],
+    sources: [
+      { label: "Baggage", url: "https://www.jet2.com/en/baggage" },
+      {
+        label: "Changes to bookings and cancellations (FAQs)",
+        url: "https://www.jet2.com/faqs?topic=flight-schedules-and-change-to-bookings&category=can-i-make-changes-to-my-flights-once-i-have-made-a-booking-and-how-much-does-it-cost",
+      },
+      { label: "Terms & Conditions", url: "https://www.jet2.com/en/Terms" },
+    ],
+  },
+  {
+    slug: "ajet",
+    name: "AJet",
+    fareNames: ["Ajet", "AJet"],
+    sellsConnections: true,
+    checkedOn: "2026-12-15",
+    title: "AJet Baggage Allowance: What the Cheapest Fare Includes",
+    description:
+      "What AJet's Basic, EcoJet, Flex and Premium packages include on international flights: under-seat bag, cabin bag and checked bags, and change rules.",
+    summary:
+      "AJet sells international flights in four packages: Basic, EcoJet, Flex and Premium. Basic includes only a small under-seat bag; a cabin bag and checked bag start with EcoJet. Here is what each includes, and how changes work, as set out on AJet's website.",
+    bags: [
+      {
+        label: "Included in every package",
+        value: "1 under-seat bag, 40 x 30 x 15 cm, 4kg",
+        detail: "On international flights, it is all the Basic package includes.",
+      },
+      {
+        label: "Cabin bag",
+        value: "8kg, 55 x 40 x 23 cm",
+        detail: "Included in EcoJet, Flex and Premium on international flights, but not in Basic.",
+      },
+      {
+        label: "Checked bags",
+        value: "20kg from EcoJet",
+        detail: "On international flights, EcoJet and Flex include 20kg and Premium 25kg. Basic includes none. AJet's excess baggage page lists the fees for extra baggage.",
+      },
+    ],
+    bagNotes: [
+      "On domestic flights within Turkey, every package includes an 8kg cabin bag and checked baggage (15kg with Basic).",
+      "Infants get a 10kg checked baggage allowance. Duty-free shopping doesn't count towards the cabin baggage rules.",
+    ],
+    flightChanges: [
+      "Changes can be made on AJet's website or app, through agencies or through the call centre.",
+      "Bought on AJet's website or app? You can make one change or cancellation without a service fee, within a time limit that depends on how soon the flight is. Fare or tax differences still apply.",
+      "Otherwise the cost depends on your package and fare class, as listed on AJet's Fare Notes page. On some fare classes, cancelling refunds only the airport taxes.",
+      "The Free Cancellation or Change Right, sold with Basic, EcoJet and Flex tickets and included in Premium, gives unlimited free changes, and refunds the base fare, fuel surcharge and taxes if you cancel up to 12 hours before departure. For international flights it starts at €8 per person, one way.",
+      "Tickets bought through an agency or AJet's call centre can't be refunded online: contact AJet's call centre.",
+    ],
+    nameChanges: [
+      "The Free Cancellation or Change Right does not cover name changes, and we couldn't find a name change option in AJet's published rules. Check the spelling against your passport before you pay, and contact AJet if a name needs correcting.",
+    ],
+    sources: [
+      { label: "Free Baggage Allowance", url: "https://ajet.com/en/services/free-baggage-allowance" },
+      { label: "Reservation and Ticketing rules", url: "https://ajet.com/en/corporate/rules-and-conditions/reservation-and-ticketing" },
+      { label: "Free Cancellation and Change Rights", url: "https://ajet.com/en/corporate/rules-and-conditions/ajet-flex" },
+    ],
+  },
+  {
+    slug: "sunexpress",
+    name: "SunExpress",
+    fareNames: ["SunExpress"],
+    checkedOn: "2026-12-15",
+    title: "SunExpress Baggage Allowance: What Each Fare Includes",
+    description:
+      "What SunExpress's SunLight, SunValue, SunEco+ and SunComfort fares include: hand baggage, checked baggage, rebooking with SunFlex, and name changes.",
+    summary:
+      "SunExpress sells four fares: SunLight, SunValue, SunEco+ and SunComfort. The cheapest, SunLight, includes only a 4kg hand bag; an 8kg bag and checked baggage start with SunValue. Here is what each includes, and how changes work, as set out on SunExpress's website.",
+    bags: [
+      {
+        label: "SunLight fare",
+        value: "1 hand bag, 4kg, 30 x 40 x 20 cm",
+        detail: "All the cheapest fare includes. SunExpress lets you add an 8kg bag, from €19.99.",
+      },
+      {
+        label: "Hand baggage from SunValue",
+        value: "8kg, 55 x 40 x 23 cm",
+        detail: "Included in the SunValue, SunEco+ and SunComfort fares.",
+      },
+      {
+        label: "Checked baggage",
+        value: "20kg to 35kg, from SunValue",
+        detail:
+          "On international flights: SunValue 20kg, SunEco+ 30kg and SunComfort 35kg. To and from Antalya, Bodrum and Dalaman, SunEco+ includes 20kg and SunComfort 25kg. SunLight includes none.",
+      },
+    ],
+    bagNotes: [
+      "On domestic flights within Turkey, SunValue and SunEco+ include 15kg of checked baggage and SunComfort 25kg.",
+    ],
+    flightChanges: [
+      "Changing the date, destination or departure airport costs a rebooking fee per passenger, based on the fare. SunExpress's rebooking rules list the amounts. If the new flight costs more, you pay the difference; if it costs less, the original fare still applies.",
+      "SunFlex gives one free rebooking, paying only any fare difference. SunEco+ includes SunFlex 7 (up to 7 days before departure) and SunComfort includes SunFlex 3 (up to 3 days before). You can add SunFlex 3 to a SunValue fare for £9.99 per flight on UK routes.",
+      "A SunLight fare can't be upgraded to a higher fare.",
+    ],
+    nameChanges: [
+      "SunExpress does not allow a passenger's name to be changed, or another passenger to travel in their place.",
+      "To fix a typing mistake made when booking, you can ask SunExpress to change up to 3 letters of a name.",
+    ],
+    sources: [
+      { label: "SunFares", url: "https://www.sunexpress.com/en-gb/book/book-your-trip/sunfares/" },
+      { label: "Hand Baggage", url: "https://www.sunexpress.com/en-gb/information/luggage-info/hand-baggage/" },
+      { label: "SunFlex 3", url: "https://www.sunexpress.com/en-gb/book/extras-more/sunflex-3/" },
+      { label: "Terms & Conditions", url: "https://www.sunexpress.com/en-gb/legal-notice/terms-conditions/" },
+    ],
+  },
 ];
 
 export function getAirline(slug: string): Airline | undefined {
@@ -333,8 +484,13 @@ export function airlinesOnRoute(airlineNames: string[]): Airline[] {
 // those where it is the most common first.
 export function routesForAirline(routes: RouteRow[], airline: Airline): RouteRow[] {
   const rank = (route: RouteRow) => {
-    const names = isRouteFacts(route.route_facts) ? route.route_facts.airlines : [];
-    const i = names.findIndex((n) => airline.fareNames.includes(n));
+    if (!isRouteFacts(route.route_facts)) return null;
+    const facts = route.route_facts;
+    if (!airline.sellsConnections) {
+      const nonstop = facts.stops.find((s) => s.stops === 0)?.count ?? 0;
+      if (facts.sampleSize === 0 || nonstop / facts.sampleSize < 0.5) return null;
+    }
+    const i = facts.airlines.findIndex((n) => airline.fareNames.includes(n));
     return i === -1 ? null : i;
   };
   return routes
