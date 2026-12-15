@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { listActiveRoutes } from "@/lib/routes/data";
 import { buildHubs, findHub, hubCurrency, hubPath, type CityHub, type HubDirection } from "@/lib/cities";
 import { getCityImage } from "@/lib/cityImages";
-import { buildCountries, countryPath } from "@/lib/regions";
+import { buildCountries, countryForCode, countryPath } from "@/lib/regions";
 import { formatPrice, listNames } from "@/lib/format";
 import { DESCRIPTION_ENDING, directCount, faresByMarket, fitDescription, fitTitle, pageTitle, placeOgImages, shortList } from "@/lib/seo/metadata";
 import { buildSubId, buildWidgetFallback, buildWidgetSrc } from "@/lib/travelpayouts/affiliateLinks";
@@ -93,12 +93,27 @@ export async function hubMetadata(direction: HubDirection, slug: string): Promis
       ? ` from ${fares[0].market}`
       : "";
   const base = copy[direction].title(hub.name);
-  const title = fitTitle([`${base} (${hub.code})${fromMarket}`, `${base} (${hub.code})`, base]);
+  // Cities in our destination countries also name the country, so searches
+  // like "flights to Armenia" or "Tbilisi, Georgia" match (and Georgia isn't
+  // read as the US state).
+  const country = direction === "to" ? countryForCode(hub.routes[0]?.destination_country) : undefined;
+  const withCountry = country ? copy[direction].title(`${hub.name}, ${country.name}`) : null;
+  const title = fitTitle(
+    [
+      withCountry && `${withCountry} (${hub.code})${fromMarket}`,
+      withCountry && `${withCountry} (${hub.code})`,
+      `${base} (${hub.code})${fromMarket}`,
+      `${base} (${hub.code})`,
+      base,
+    ].filter((t): t is string => !!t),
+  );
 
   const places = shortList(hub.routes.map(copy[direction].other));
   const single = fares.length === 1 ? `, from ${fares[0].price} one-way` : "";
   const description = fitDescription(
-    `${base} ${direction === "to" ? "from" : "to"} ${places}${single}.`,
+    country
+      ? `Flight deals to ${hub.name}, ${country.name} from ${places}${single}.`
+      : `${base} ${direction === "to" ? "from" : "to"} ${places}${single}.`,
     fares.length > 1 && `One-way fares start at ${listNames(fares.map((f) => `${f.price} from ${f.market}`))}.`,
     directCount(hub.routes),
     DESCRIPTION_ENDING,

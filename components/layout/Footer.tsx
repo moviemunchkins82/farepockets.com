@@ -7,6 +7,10 @@ import { SOCIAL_PROFILES } from "@/lib/social";
 import styles from "./Footer.module.css";
 
 const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "FarePockets";
+// Review against Search Console every month or two: routes ranking around
+// positions 5-20, where more internal links can lift them onto page one.
+const FEATURED_ROUTES = ["chicago-to-new-york", "boston-to-orlando"];
+
 const SOCIAL_ICONS = {
   Instagram: InstagramLogo,
   Facebook: FacebookLogo,
@@ -17,8 +21,10 @@ const SOCIAL_ICONS = {
 
 export default async function Footer() {
   const routes = await listActiveRoutes();
-  const popular = buildHubs(routes, "from")
-    .flatMap((hub) => hub.routes.slice(0, 2))
+  // Routes already close to page one in Google go first, so every page links to them.
+  const featured = FEATURED_ROUTES.map((slug) => routes.find((r) => r.slug === slug)).filter((r) => r !== undefined);
+  const popular = [...featured, ...buildHubs(routes, "from").flatMap((hub) => hub.routes.slice(0, 2))]
+    .filter((r, i, all) => all.findIndex((x) => x.slug === r.slug) === i)
     .slice(0, 10);
   const cities = buildHubs(routes, "to").slice(0, 10);
 

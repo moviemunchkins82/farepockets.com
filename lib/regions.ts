@@ -34,6 +34,11 @@ export const SOUTHEAST_ASIA: CountryInfo[] = [
 
 const COUNTRIES: CountryInfo[] = [...SILK_ROAD, ...SOUTHEAST_ASIA];
 
+// One of our destination countries, by ISO code.
+export function countryForCode(code: string | undefined): CountryInfo | undefined {
+  return code ? COUNTRIES.find((c) => c.code === code.trim()) : undefined;
+}
+
 // A country gets its own page once we track enough routes to it to say
 // something useful (cheapest city, cheapest departure airport); otherwise it
 // links to its city page.
