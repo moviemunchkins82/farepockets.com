@@ -48,3 +48,9 @@
   font-size: 0.825rem;
   color: var(--text-3);
 }
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { AirplaneTakeoff, Airplane, ArrowsSplit, Buildings } from "@phosphor-icons/react/ssr";
+import { airlinePath, airlinesOnRoute } from "@/lib/airlines";
 import { formatDate, formatDuration, formatPrice, listNames, shortAirportName } from "@/lib/format";
 import { stopsSummary } from "@/lib/routeFacts";
 import type { RouteFacts } from "@/lib/travelpayouts/types";
@@ -12,6 +14,8 @@ export default function RouteFactsPanel({ route, facts }: { route: RouteRow; fac
   // Only worth listing airports when the city code covers several (e.g. LON, NYC).
   const departs = facts.originAirports.length > 1 ? facts.originAirports.slice(0, 3) : [];
   const arrives = facts.destinationAirports.length > 1 ? facts.destinationAirports.slice(0, 3) : [];
+  // Our bag guides for the airlines on these fares, if we have any.
+  const guides = airlinesOnRoute(facts.airlines);
 
   return (
     <div>
@@ -60,6 +64,19 @@ export default function RouteFactsPanel({ route, facts }: { route: RouteRow; fac
               {facts.airlines.length > 3 ? `Also ${listNames(facts.airlines.slice(3))}. ` : ""}
               Fares with stops may combine airlines.
             </span>
+            {guides.length > 0 && (
+              <span className={styles.detail}>
+                What the cheapest fare includes:{" "}
+                {guides.map((a, i) => (
+                  <span key={a.slug}>
+                    {i > 0 ? ", " : ""}
+                    <Link href={airlinePath(a)} className={styles.link}>
+                      {a.name.replace(/ Airlines$/, "")} bags and changes
+                    </Link>
+                  </span>
+                ))}
+              </span>
+            )}
           </li>
         )}
 

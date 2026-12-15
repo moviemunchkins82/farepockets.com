@@ -3,6 +3,7 @@ import { listActiveRoutes } from "@/lib/routes/data";
 import { listGuides } from "@/lib/content/guides";
 import { buildHubs, hubPath, type HubDirection } from "@/lib/cities";
 import { buildCountries, countryPath } from "@/lib/regions";
+import { AIRLINES, airlinePath } from "@/lib/airlines";
 import type { RouteRow } from "@/lib/routes/types";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://farepockets.com";
@@ -44,6 +45,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.85,
       })),
     { url: `${SITE_URL}/guides`, lastModified: latestGuide, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${SITE_URL}/airlines`, changeFrequency: "monthly", priority: 0.5 },
+    ...AIRLINES.map((airline) => ({
+      url: `${SITE_URL}${airlinePath(airline)}`,
+      lastModified: airline.checkedOn,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.4 },
     ...routes.map((route) => ({
       url: `${SITE_URL}/flights/${route.slug}`,

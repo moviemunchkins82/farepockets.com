@@ -87,6 +87,9 @@ export default async function Footer() {
                 <Link href="/guides">Travel guides</Link>
               </li>
               <li>
+                <Link href="/airlines">Airline baggage guides</Link>
+              </li>
+              <li>
                 <Link href="/about">About us</Link>
               </li>
               <li>
