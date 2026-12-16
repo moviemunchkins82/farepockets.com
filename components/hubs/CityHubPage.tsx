@@ -143,7 +143,8 @@ export default async function CityHubPage({ direction, slug }: { direction: HubD
       ? buildCountries(routes).find((g) => g.hasPage && g.info.code === hub.routes[0]?.destination_country.trim())
       : undefined;
   const widgetSubId = buildSubId(`hub_${direction}_${hub.slug}`);
-  const widgetSrc = buildWidgetSrc(widgetSubId, hubCurrency(hub));
+  // "Flights to Yerevan" fills in the destination; "Flights from London" the origin.
+  const widgetSrc = buildWidgetSrc(widgetSubId, hubCurrency(hub), { [direction === "to" ? "destination" : "origin"]: hub.code });
   const widgetFallback = buildWidgetFallback(widgetSubId);
 
   return (

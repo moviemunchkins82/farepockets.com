@@ -135,7 +135,10 @@ export default async function RoutePage({ params }: PageProps<"/flights/[slug]">
   const hasCalendarFares = !!calendar?.months.some((m) => m.days.length > 0);
   const summary = routeSummary(route, calendar, facts);
   const widgetSubId = buildSubId(`route_${route.slug}_search`);
-  const widgetSrc = buildWidgetSrc(widgetSubId, route.currency);
+  const widgetSrc = buildWidgetSrc(widgetSubId, route.currency, {
+    origin: route.origin_iata,
+    destination: route.destination_iata,
+  });
   const widgetFallback = buildWidgetFallback(widgetSubId, route);
   const origin = route.origin_iata.trim();
   const destination = route.destination_iata.trim();
