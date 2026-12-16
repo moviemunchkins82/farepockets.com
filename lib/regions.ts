@@ -30,6 +30,8 @@ export const SILK_ROAD: CountryInfo[] = [
 export const SOUTHEAST_ASIA: CountryInfo[] = [
   { code: "TH", name: "Thailand", slug: "thailand", photoCity: "Bangkok", region: "southeast-asia" },
   { code: "ID", name: "Indonesia", slug: "indonesia", photoCity: "Bali", region: "southeast-asia" },
+  { code: "VN", name: "Vietnam", slug: "vietnam", photoCity: "Hanoi", region: "southeast-asia" },
+  { code: "PH", name: "Philippines", slug: "philippines", photoCity: "Manila", region: "southeast-asia" },
 ];
 
 const COUNTRIES: CountryInfo[] = [...SILK_ROAD, ...SOUTHEAST_ASIA];

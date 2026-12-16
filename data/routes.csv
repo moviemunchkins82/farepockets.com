@@ -124,3 +124,23 @@ london-to-bali,LON,DPS,London,Bali,GB,ID,GBP,flights from london to bali
 london-to-bangkok,LON,BKK,London,Bangkok,GB,TH,GBP,flights from london to bangkok
 london-to-phuket,LON,HKT,London,Phuket,GB,TH,GBP,flights from london to phuket
 new-york-to-bangkok,NYC,BKK,New York,Bangkok,US,TH,USD,flights from new york to bangkok
+boston-to-istanbul,BOS,IST,Boston,Istanbul,US,TR,USD,flights from boston to istanbul
+atlanta-to-istanbul,ATL,IST,Atlanta,Istanbul,US,TR,USD,flights from atlanta to istanbul
+chicago-to-istanbul,CHI,IST,Chicago,Istanbul,US,TR,USD,flights from chicago to istanbul
+los-angeles-to-istanbul,LAX,IST,Los Angeles,Istanbul,US,TR,USD,flights from los angeles to istanbul
+houston-to-istanbul,HOU,IST,Houston,Istanbul,US,TR,USD,flights from houston to istanbul
+new-york-to-tbilisi,NYC,TBS,New York,Tbilisi,US,GE,USD,flights from new york to tbilisi
+new-york-to-yerevan,NYC,EVN,New York,Yerevan,US,AM,USD,flights from new york to yerevan
+new-york-to-baku,NYC,GYD,New York,Baku,US,AZ,USD,flights from new york to baku
+manchester-to-bangkok,MAN,BKK,Manchester,Bangkok,GB,TH,GBP,flights from manchester to bangkok
+london-to-manila,LON,MNL,London,Manila,GB,PH,GBP,flights from london to manila
+london-to-hanoi,LON,HAN,London,Hanoi,GB,VN,GBP,flights from london to hanoi
+london-to-ho-chi-minh-city,LON,SGN,London,Ho Chi Minh City,GB,VN,GBP,flights from london to ho chi minh city
+manchester-to-dalaman,MAN,DLM,Manchester,Dalaman,GB,TR,GBP,flights from manchester to dalaman
+newcastle-to-antalya,NCL,AYT,Newcastle,Antalya,GB,TR,GBP,flights from newcastle to antalya
+edinburgh-to-dalaman,EDI,DLM,Edinburgh,Dalaman,GB,TR,GBP,flights from edinburgh to dalaman
+manchester-to-izmir,MAN,IZM,Manchester,Izmir,GB,TR,GBP,flights from manchester to izmir
+london-to-tirana,LON,TIA,London,Tirana,GB,AL,GBP,flights from london to tirana
+manchester-to-tirana,MAN,TIA,Manchester,Tirana,GB,AL,GBP,flights from manchester to tirana
+london-to-podgorica,LON,TGD,London,Podgorica,GB,ME,GBP,flights from london to podgorica
+london-to-sarajevo,LON,SJJ,London,Sarajevo,GB,BA,GBP,flights from london to sarajevo

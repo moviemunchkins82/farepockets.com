@@ -60,6 +60,14 @@ import hongKong from "@/assets/cities/hong-kong.jpg";
 import bangkok from "@/assets/cities/bangkok.jpg";
 import phuket from "@/assets/cities/phuket.jpg";
 import bali from "@/assets/cities/bali.jpg";
+import houston from "@/assets/cities/houston.jpg";
+import newcastle from "@/assets/cities/newcastle.jpg";
+import manila from "@/assets/cities/manila.jpg";
+import hanoi from "@/assets/cities/hanoi.jpg";
+import hoChiMinhCity from "@/assets/cities/ho-chi-minh-city.jpg";
+import tirana from "@/assets/cities/tirana.jpg";
+import podgorica from "@/assets/cities/podgorica.jpg";
+import sarajevo from "@/assets/cities/sarajevo.jpg";
 
 export interface CityImage {
   src: StaticImageData;
@@ -438,6 +446,54 @@ const CITY_IMAGES: Record<string, CityImage> = {
     alt: "Pura Ulun Danu Bratan temple on Lake Bratan, Bali, in the morning mist",
     photographer: "Katarzyna Zygnerska",
     sourceUrl: "https://unsplash.com/photos/Y0UUhY1V7Po",
+  },
+  Houston: {
+    src: houston,
+    alt: "Downtown Houston skyscrapers lit up at night above light trails on the freeway",
+    photographer: "Adrian Newell",
+    sourceUrl: "https://unsplash.com/photos/1GQoJGCoRTw",
+  },
+  Newcastle: {
+    src: newcastle,
+    alt: "The Sage Gateshead and the Tyne Bridge reflected in the River Tyne, Newcastle",
+    photographer: "Ryan Booth",
+    sourceUrl: "https://unsplash.com/photos/HWpXC49BLlw",
+  },
+  Manila: {
+    src: manila,
+    alt: "Metro Manila skyline stretching to the horizon under a blue sky",
+    photographer: "Alexes Gerard",
+    sourceUrl: "https://unsplash.com/photos/vL2h7xYiIlk",
+  },
+  Hanoi: {
+    src: hanoi,
+    alt: "Hanoi's Train Street, a railway line running between houses and red lanterns",
+    photographer: "Silver Ringvee",
+    sourceUrl: "https://unsplash.com/photos/niFWqrLdjlE",
+  },
+  "Ho Chi Minh City": {
+    src: hoChiMinhCity,
+    alt: "Aerial view of Ho Chi Minh City with the Bitexco Financial Tower beside the Saigon River",
+    photographer: "Peter Nguyen",
+    sourceUrl: "https://unsplash.com/photos/soYzQJvctKI",
+  },
+  Tirana: {
+    src: tirana,
+    alt: "People crossing Skanderbeg Square in Tirana, with the Skanderbeg statue",
+    photographer: "Adventure Albania",
+    sourceUrl: "https://unsplash.com/photos/h8T7LOBJn94",
+  },
+  Podgorica: {
+    src: podgorica,
+    alt: "The white Millennium Bridge over the Morača river in Podgorica",
+    photographer: "Denis Ismailaj",
+    sourceUrl: "https://unsplash.com/photos/2LYV9OBX9W0",
+  },
+  Sarajevo: {
+    src: sarajevo,
+    alt: "Baščaršija square in Sarajevo's old town, with pigeons and a mosque minaret",
+    photographer: "ADEV",
+    sourceUrl: "https://unsplash.com/photos/ZVwP01HBOwU",
   },
 };
 
