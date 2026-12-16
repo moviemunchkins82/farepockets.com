@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import { GA4_ID } from "@/lib/analytics/config";
 
 const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "FarePockets";
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@farepockets.com";
@@ -7,10 +8,10 @@ const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@farepocket
 // so the policy describes them only then.
 const ANALYTICS_ON = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 const ANALYTICS = [
-  ANALYTICS_ON && process.env.NEXT_PUBLIC_GA4_ID && "Google Analytics",
+  ANALYTICS_ON && GA4_ID && "Google Analytics",
   ANALYTICS_ON && process.env.NEXT_PUBLIC_MIXPANEL_TOKEN && "Mixpanel",
 ].filter((name): name is string => !!name);
-const UPDATED = "November 5, 2026";
+const UPDATED = "December 16, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -58,11 +59,19 @@ export default function PrivacyPage() {
             email address only to reply.
           </p>
           {ANALYTICS.length > 0 ? (
-            <p>
-              We use {ANALYTICS.join(" and ")} to see how many people visit, which pages they read and which deals they
-              click. These tools use cookies or your browser&apos;s storage and a random identifier that isn&apos;t
-              linked to your name or contact details.
-            </p>
+            <>
+              <p>
+                We use {ANALYTICS.join(" and ")} to see how many people visit, which pages they read and which deals
+                they click. These tools use cookies or your browser&apos;s storage and a random identifier that
+                isn&apos;t linked to your name or contact details. We don&apos;t use advertising cookies.
+              </p>
+              <p>
+                If you visit from the UK, the European Economic Area or Switzerland, we ask before setting analytics
+                cookies. Until you accept, Google Analytics only receives basic visit information, without cookies or an
+                identifier. Elsewhere, analytics cookies are on unless you turn them off. You can change your choice at
+                any time with &ldquo;Cookie settings&rdquo; at the bottom of every page.
+              </p>
+            </>
           ) : (
             <p>We don&apos;t use analytics or advertising cookies of our own.</p>
           )}

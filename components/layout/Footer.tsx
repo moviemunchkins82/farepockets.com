@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AirplaneTakeoff, FacebookLogo, InstagramLogo, PinterestLogo, ThreadsLogo, YoutubeLogo } from "@phosphor-icons/react/ssr";
 import Logo from "@/components/layout/Logo";
+import CookieSettingsLink from "@/components/analytics/CookieSettingsLink";
 import { listActiveRoutes } from "@/lib/routes/data";
 import { buildHubs, hubPath } from "@/lib/cities";
 import { SOCIAL_PROFILES } from "@/lib/social";
@@ -10,6 +11,9 @@ const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "FarePockets";
 // Review against Search Console every month or two: routes ranking around
 // positions 5-20, where more internal links can lift them onto page one.
 const FEATURED_ROUTES = ["chicago-to-new-york", "boston-to-orlando"];
+
+// The cookie banner and its settings link exist only when analytics load (app/layout.tsx).
+const ALLOW_ANALYTICS = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
 const SOCIAL_ICONS = {
   Instagram: InstagramLogo,
@@ -104,6 +108,11 @@ export default async function Footer() {
               <li>
                 <Link href="/privacy">Privacy</Link>
               </li>
+              {ALLOW_ANALYTICS && (
+                <li>
+                  <CookieSettingsLink className={styles.linkButton} />
+                </li>
+              )}
               <li>
                 <Link href="/terms">Terms of use</Link>
               </li>

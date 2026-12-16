@@ -5,10 +5,21 @@ import { preconnect, preload } from "react-dom";
 import WidgetSkeleton from "@/components/search/WidgetSkeleton";
 import WidgetFallback from "@/components/search/WidgetFallback";
 import type { WidgetFallback as WidgetFallbackLink } from "@/lib/travelpayouts/affiliateLinks";
+import { trackWidgetSearch } from "@/lib/analytics/ga4";
 
 // If the form hasn't drawn by then (slow network, or blocked by an ad blocker
 // without an error event), offer a direct partner link instead.
 const FALLBACK_AFTER_MS = 8000;
+
+// The widget's sub ID is the part of shmarker after the marker ("783427.route_x" -> "route_x").
+function widgetSubId(src: string): string | null {
+  try {
+    const shmarker = new URL(src).searchParams.get("shmarker");
+    return shmarker?.split(".").slice(1).join(".") || null;
+  } catch {
+    return null;
+  }
+}
 
 interface TravelpayoutsWidgetProps {
   src: string;
@@ -88,8 +99,23 @@ export default function TravelpayoutsWidget({ src, title, fallback, eager = fals
       }
     };
 
+    // Count searches: the form sits in an open shadow root, and its submit event
+    // doesn't cross the shadow boundary, so listen on each root directly.
+    const subId = widgetSubId(src);
+    const onSubmit = () => trackWidgetSearch({ subId, pagePath: window.location.pathname });
+    const watched = new Set<ShadowRoot>();
+    const watchSearches = () => {
+      for (const child of Array.from(mount.children)) {
+        const root = child.shadowRoot;
+        if (!root || watched.has(root)) continue;
+        root.addEventListener("submit", onSubmit, true);
+        watched.add(root);
+      }
+    };
+
     const resize = new ResizeObserver(() => {
       applySiteFont();
+      watchSearches();
       if (contentHeight() > 50) {
         // A late load still wins over the fallback link.
         setRendered(true);
@@ -100,6 +126,7 @@ export default function TravelpayoutsWidget({ src, title, fallback, eager = fals
     });
     const mutations = new MutationObserver(() => {
       applySiteFont();
+      watchSearches();
       for (const child of Array.from(mount.children)) resize.observe(child);
     });
     mutations.observe(mount, { childList: true });
@@ -108,6 +135,7 @@ export default function TravelpayoutsWidget({ src, title, fallback, eager = fals
       clearTimeout(timer);
       resize.disconnect();
       mutations.disconnect();
+      for (const root of watched) root.removeEventListener("submit", onSubmit, true);
       mount.replaceChildren();
     };
   }, [inView, src, configured]);

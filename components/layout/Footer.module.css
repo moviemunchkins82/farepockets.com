@@ -180,3 +180,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* "Cookie settings" is a button (it opens the banner) styled like the links around it. */
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #cad0d9;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.linkButton:hover {
+  color: #ffffff;
+}
