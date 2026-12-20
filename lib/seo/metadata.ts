@@ -101,7 +101,7 @@ export function directCount(routes: RouteRow[]): string | null {
   if (withFacts.length === 1) {
     const r = withFacts[0];
     const n = routeFacts(r)!.nonstop!;
-    return `${word} flights from ${formatPrice(n.price, r.currency)}${n.airline ? ` with ${n.airline}` : ""}.`;
+    return `${word} flights recently from ${formatPrice(n.price, r.currency)}${n.airline ? ` with ${n.airline}` : ""}.`;
   }
   return direct === withFacts.length
     ? `${word} flights on every route.`
@@ -115,12 +115,16 @@ export function routeMetadata(route: RouteRow): Metadata {
   const codes = `(${route.origin_iata.trim()}–${route.destination_iata.trim()})`;
   // Matches "cheap flights London to Tashkent", "London to Tashkent flights" and
   // "LON to TAS"; the page's H1 carries the "flights from London to Tashkent" form.
-  // No prices in titles: they change daily, and the description carries them.
-  const title = fitTitle([
-    `Cheap ${from} to ${to} flights ${codes}`,
-    `Cheap ${from} to ${to} flights`,
-    `${from} to ${to} flights`,
-  ]);
+  // No prices in titles: they change twice a day, but Google can show a cached
+  // title for weeks. The fare calendar is what the page offers that the bigger
+  // results don't, so the title leads with it when the route has calendar fares.
+  const calendar = calendarData(route);
+  const hasCalendar = !!calendar?.months.some((m) => m.days.length > 0);
+  const title = fitTitle(
+    hasCalendar
+      ? [`${from} to ${to} Flights: Cheapest Days to Fly`, `${from} to ${to} Flights: Cheapest Days`, `${from} to ${to} flights`]
+      : [`Cheap ${from} to ${to} flights ${codes}`, `Cheap ${from} to ${to} flights`, `${from} to ${to} flights`],
+  );
 
   const facts = routeFacts(route);
   const word = directWord(route.origin_country);
@@ -129,12 +133,15 @@ export function routeMetadata(route: RouteRow): Metadata {
   const direct = !facts
     ? null
     : nonstopPrice
-      ? `${word} flights from ${nonstopPrice}${facts.nonstop?.airline ? ` with ${facts.nonstop.airline}` : ""}.`
+      ? `${word} flights recently from ${nonstopPrice}${facts.nonstop?.airline ? ` with ${facts.nonstop.airline}` : ""}.`
       : `No ${word.toLowerCase()} flights found recently${stops ? `; ${stops.headline.replace(/^Mix/, "a mix").replace(/^Mostly/, "mostly")}` : ""}.`;
   const month = cheapestMonth(route);
 
   const description = fitDescription(
-    price ? `Find flights from ${from} to ${to} from ${price} one-way.` : `Compare flights from ${from} to ${to}.`,
+    // "Recently": Google can keep showing a description after the fare has moved.
+    price
+      ? `Flights from ${from} to ${to} ${codes}, recently from ${price} one-way.`
+      : `Compare flights from ${from} to ${to} ${codes}.`,
     direct,
     month && `${month} has the lowest fares.`,
     DESCRIPTION_ENDING,

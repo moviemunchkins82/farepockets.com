@@ -59,10 +59,10 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[cou
   const title = fitTitle(candidates);
 
   const fares = faresByMarket(group.routes);
-  const single = fares.length === 1 ? `, from ${fares[0].price} one-way` : "";
+  const single = fares.length === 1 ? `, recently from ${fares[0].price} one-way` : "";
   const description = fitDescription(
     `Compare cheap flights to ${listNames(cities)}${from ? ` from ${from}` : ""}${single}.`,
-    fares.length > 1 && `One-way fares start at ${listNames(fares.map((f) => `${f.price} from ${f.market}`))}.`,
+    fares.length > 1 && `Recent one-way fares start at ${listNames(fares.map((f) => `${f.price} from ${f.market}`))}.`,
     [`See which city, departure airport and month are cheapest to fly to ${name}.`, "See which city and airport are cheapest."],
     "Fares checked twice a day.",
   );

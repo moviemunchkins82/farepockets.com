@@ -85,7 +85,8 @@ export async function hubMetadata(direction: HubDirection, slug: string): Promis
   if (!hub) return {};
   // Search titles carry the airport code ("flights to AYT") and, for international
   // trips from a single country, where from ("flights to Antalya from the UK").
-  // No prices: they change daily, and the description carries them.
+  // No prices: they change twice a day, but Google can show a cached title for
+  // weeks. Each route card shows its cheapest date, so the title leads with that.
   const fares = faresByMarket(hub.routes);
   const homeMarket = direction === "to" ? hub.routes[0]?.destination_country : hub.routes[0]?.origin_country;
   const fromMarket =
@@ -93,28 +94,33 @@ export async function hubMetadata(direction: HubDirection, slug: string): Promis
       ? ` from ${fares[0].market}`
       : "";
   const base = copy[direction].title(hub.name);
+  const flights = direction === "to" ? `Flights to ${hub.name}` : `Flights from ${hub.name}`;
+  const extra = direction === "to" ? "Routes" : "Destinations";
   // Cities in our destination countries also name the country, so searches
   // like "flights to Armenia" or "Tbilisi, Georgia" match (and Georgia isn't
   // read as the US state).
   const country = direction === "to" ? countryForCode(hub.routes[0]?.destination_country) : undefined;
   const withCountry = country ? copy[direction].title(`${hub.name}, ${country.name}`) : null;
+  const withCountryFlights = country ? `${flights}, ${country.name}` : null;
   const title = fitTitle(
     [
+      withCountryFlights && `${withCountryFlights}: Cheapest Dates & ${extra}`,
+      withCountryFlights && `${withCountryFlights}: Cheapest Dates`,
+      `${flights}: Cheapest Dates & ${extra}`,
+      `${flights}: Cheapest Dates`,
       withCountry && `${withCountry} (${hub.code})${fromMarket}`,
-      withCountry && `${withCountry} (${hub.code})`,
-      `${base} (${hub.code})${fromMarket}`,
       `${base} (${hub.code})`,
       base,
     ].filter((t): t is string => !!t),
   );
 
   const places = shortList(hub.routes.map(copy[direction].other));
-  const single = fares.length === 1 ? `, from ${fares[0].price} one-way` : "";
+  const single = fares.length === 1 ? `, recently from ${fares[0].price} one-way` : "";
   const description = fitDescription(
     country
-      ? `Flight deals to ${hub.name}, ${country.name} from ${places}${single}.`
-      : `${base} ${direction === "to" ? "from" : "to"} ${places}${single}.`,
-    fares.length > 1 && `One-way fares start at ${listNames(fares.map((f) => `${f.price} from ${f.market}`))}.`,
+      ? `Flight deals to ${hub.name}, ${country.name} (${hub.code}) from ${places}${single}.`
+      : `${base} (${hub.code}) ${direction === "to" ? "from" : "to"} ${places}${single}.`,
+    fares.length > 1 && `Recent one-way fares start at ${listNames(fares.map((f) => `${f.price} from ${f.market}`))}.`,
     directCount(hub.routes),
     DESCRIPTION_ENDING,
   );
