@@ -95,6 +95,22 @@ export function listGuides(): Guide[] {
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || Number(b.featured) - Number(a.featured));
 }
 
+// Guides to suggest on a fare page: those about the destination country (for travelers
+// from `originCountry`, when given), the ones linking to `path` itself first.
+export function relatedGuides(
+  { path: pagePath, destinationCountry, originCountry }: { path: string; destinationCountry: string; originCountry?: string },
+  limit = 2,
+): Guide[] {
+  const linksHere = (g: Guide) => g.content.includes(`](${pagePath})`);
+  return listGuides()
+    .filter(
+      (g) =>
+        g.countries.includes(destinationCountry) && (!originCountry || !g.market || g.market === originCountry),
+    )
+    .sort((a, b) => Number(linksHere(b)) - Number(linksHere(a)))
+    .slice(0, limit);
+}
+
 export function toSummary(guide: Guide): GuideSummary {
   const summary: GuideSummary & { content?: string } = { ...guide };
   delete summary.content;

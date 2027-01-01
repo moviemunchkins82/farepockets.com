@@ -4,11 +4,13 @@ import type { Metadata } from "next";
 import { listActiveRoutes } from "@/lib/routes/data";
 import { buildHubs, findHub, hubCurrency, hubPath, type CityHub, type HubDirection } from "@/lib/cities";
 import { getCityImage } from "@/lib/cityImages";
+import { relatedGuides } from "@/lib/content/guides";
 import { buildCountries, countryForCode, countryPath } from "@/lib/regions";
 import { formatPrice, listNames } from "@/lib/format";
 import { DESCRIPTION_ENDING, directCount, faresByMarket, fitDescription, fitTitle, pageTitle, placeOgImages, shortList } from "@/lib/seo/metadata";
 import { buildSubId, buildWidgetFallback, buildWidgetSrc } from "@/lib/travelpayouts/affiliateLinks";
 import PhotoHero from "@/components/layout/PhotoHero";
+import GuideGrid from "@/components/guides/GuideGrid";
 import HubFareCard from "@/components/hubs/HubFareCard";
 import RouteCard from "@/components/routes/RouteCard";
 import RouteFAQ from "@/components/route-page/RouteFAQ";
@@ -148,6 +150,10 @@ export default async function CityHubPage({ direction, slug }: { direction: HubD
     direction === "to"
       ? buildCountries(routes).find((g) => g.hasPage && g.info.code === hub.routes[0]?.destination_country.trim())
       : undefined;
+  const destinationCountry = direction === "to" ? hub.routes[0]?.destination_country.trim() : undefined;
+  const guides = destinationCountry
+    ? relatedGuides({ path: hubPath(direction, hub.name), destinationCountry }, 4)
+    : [];
   const widgetSubId = buildSubId(`hub_${direction}_${hub.slug}`);
   // "Flights to Yerevan" fills in the destination; "Flights from London" the origin.
   const widgetSrc = buildWidgetSrc(widgetSubId, hubCurrency(hub), { [direction === "to" ? "destination" : "origin"]: hub.code });
@@ -201,6 +207,17 @@ export default async function CityHubPage({ direction, slug }: { direction: HubD
           </div>
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <h2>Guides for your trip</h2>
+            </div>
+            <GuideGrid guides={guides} />
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <div className="container">

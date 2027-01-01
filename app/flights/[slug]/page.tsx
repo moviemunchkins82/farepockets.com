@@ -11,12 +11,14 @@ import { routeSummary } from "@/lib/routeSummary";
 import { buildCountries, countryPath } from "@/lib/regions";
 import RouteFactsPanel from "@/components/route-page/RouteFactsPanel";
 import { getCityImage } from "@/lib/cityImages";
+import { relatedGuides } from "@/lib/content/guides";
 import { hubPath } from "@/lib/cities";
 import PriceCard from "@/components/route-page/PriceCard";
 import PriceCalendar, { calendarData, monthlyLows } from "@/components/route-page/PriceCalendar";
 import RouteFAQ from "@/components/route-page/RouteFAQ";
 import PhotoHero from "@/components/layout/PhotoHero";
 import DealCard from "@/components/home/DealCard";
+import GuideGrid from "@/components/guides/GuideGrid";
 import TravelpayoutsWidget from "@/components/search/TravelpayoutsWidget";
 import { byPrice } from "@/lib/prices";
 import type { RouteRow } from "@/lib/routes/types";
@@ -126,6 +128,11 @@ export default async function RoutePage({ params }: PageProps<"/flights/[slug]">
 
   const allRoutes = await listActiveRoutes();
   const related = relatedRoutes(route, allRoutes);
+  const guides = relatedGuides({
+    path: `/flights/${route.slug}`,
+    destinationCountry: route.destination_country.trim(),
+    originCountry: route.origin_country.trim(),
+  });
   const facts = routeFacts(route);
   // Routes in our focus region sit under their country page; others under the city hub.
   const country = buildCountries(allRoutes).find(
@@ -231,6 +238,17 @@ export default async function RoutePage({ params }: PageProps<"/flights/[slug]">
           </nav>
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <h2>Before you book</h2>
+            </div>
+            <GuideGrid guides={guides} />
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="section">
